@@ -606,29 +606,36 @@ export default function Home() {
                 <div className="space-y-4 text-sm font-light leading-relaxed">
                   <div className="pb-3 border-b border-border/60">
                     <span className="font-medium text-foreground block mb-0.5">Group size</span>
-                    <p className="text-muted-foreground">From 10 guests up to 45 guests at the published rates.</p>
+                    <p className="text-muted-foreground">From 10 guests up to 30 guests at the published rates. Maximum capacity is 45 guests.</p>
                   </div>
-
                   <div className="pb-3 border-b border-border/60">
                     <span className="font-medium text-foreground block mb-0.5">Minimum stay</span>
-                    <p className="text-muted-foreground">Two nights.</p>
+                    <p className="text-muted-foreground">Five nights.</p>
                   </div>
-
                   <div className="pb-3 border-b border-border/60">
                     <span className="font-medium text-foreground block mb-0.5">Rooms</span>
                     <p className="text-muted-foreground">Double or triple rooms, allocated by availability and group size. <a href="#rooms" className="text-primary border-b border-primary/60">See the bedrooms</a></p>
                   </div>
-
                   <div className="pb-3 border-b border-border/60">
-                    <span className="font-medium text-foreground block mb-0.5">Larger groups</span>
-                    <p className="text-muted-foreground">Groups of more than 45 guests receive a tailored quotation based on total group size and accommodation requirements.</p>
+                    <span className="font-medium text-foreground block mb-0.5">Groups of more than 30</span>
+                    <p className="text-muted-foreground">Groups of more than 30 guests receive a tailored quotation and exclusive use of the entire domaine, up to our maximum of 45 guests.</p>
                   </div>
-
                   <div className="pb-3 border-b border-border/60">
-                    <span className="font-medium text-foreground block mb-0.5">Teacher & Organizer Benefit</span>
-                    <p className="text-muted-foreground">Complimentary stay for the Teacher / Organizer for groups over 15 people.</p>
+                    <span className="font-medium text-foreground block mb-0.5">Holding your dates</span>
+                    <p className="text-muted-foreground">Dates can be pre-booked and held for a one-month period.</p>
                   </div>
-
+                  <div className="pb-3 border-b border-border/60">
+                    <span className="font-medium text-foreground block mb-0.5">Deposit &amp; balance</span>
+                    <p className="text-muted-foreground">A 30% deposit confirms the booking. The 70% balance is paid by bank transfer one month before arrival.</p>
+                  </div>
+                  <div className="pb-3 border-b border-border/60">
+                    <span className="font-medium text-foreground block mb-0.5">Group numbers</span>
+                    <p className="text-muted-foreground">A variation of up to 20% in the number of participants is allowed.</p>
+                  </div>
+                  <div className="pb-3 border-b border-border/60">
+                    <span className="font-medium text-foreground block mb-0.5">Teacher &amp; Organiser Benefit</span>
+                    <p className="text-muted-foreground">Complimentary stay for the teacher / organiser for groups of more than 15 people.</p>
+                  </div>
                   <div className="pt-1">
                     <span className="font-medium text-foreground block mb-0.5">Cancellation Policy</span>
                     <p className="text-muted-foreground text-xs leading-relaxed">

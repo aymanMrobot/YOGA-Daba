@@ -634,7 +634,7 @@ export default function Home() {
                   </div>
                   <div className="pb-3 border-b border-border/60">
                     <span className="font-medium text-foreground block mb-0.5">Teacher &amp; Organiser Benefit</span>
-                    <p className="text-muted-foreground">Complimentary stay for the teacher / organiser for groups of more than 15 people.</p>
+                    <p className="text-muted-foreground">Complimentary stay for the teacher / organiser for groups of more than 20 people.</p>
                   </div>
                   <div className="pt-1">
                     <span className="font-medium text-foreground block mb-0.5">Cancellation Policy</span>

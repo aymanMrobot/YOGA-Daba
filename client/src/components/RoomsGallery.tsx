@@ -2,7 +2,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { BedDouble, ChevronLeft, ChevronRight, Users, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
-type RoomCategory = "All" | "Suites" | "Bedrooms" | "Bathrooms";
+type RoomCategory = "All" | "Bedrooms" | "Bathrooms" | "Living spaces";
 
 export interface RoomPhoto {
   src: string;
@@ -11,90 +11,71 @@ export interface RoomPhoto {
   category: Exclude<RoomCategory, "All">;
 }
 
-// Curated room & ensuite photographs from the Daba Village archive.
-// Full-size images live in /images/rooms and thumbnails in /images/rooms/thumbs.
+// Photographs of the rooms at Daba Village. Titles describe what each photo shows;
+// they are not room names. Full-size images live in /images/rooms.
 export const ROOM_PHOTOS: RoomPhoto[] = [
   {
     src: "/images/rooms/room-01.jpg",
-    title: "Teal Canopy Suite",
-    caption: "Four-poster cedar canopy bed, mustard daybed lounge, and warm timber ceiling.",
-    category: "Suites",
-  },
-  {
-    src: "/images/rooms/room-02.jpg",
-    title: "Saffron Canopy Suite",
-    caption: "Hand-carved wooden headboard with white cotton drapes and patterned floor tiles.",
-    category: "Suites",
-  },
-  {
-    src: "/images/rooms/room-03.jpg",
-    title: "Terracotta Twin or Double",
-    caption: "Sunlit convertible twin beds framed by ochre tadelakt walls and cedar shutters.",
-    category: "Bedrooms",
-  },
-  {
-    src: "/images/rooms/room-04.jpg",
-    title: "Golden Lattice Suite",
-    caption: "Spacious suite featuring custom cedar mashrabiya closets and a cushioned window nook.",
+    title: "Teal bedroom",
+    caption: "Carved four-poster bed, mustard sofa and a timber ceiling.",
     category: "Bedrooms",
   },
   {
     src: "/images/rooms/room-05.jpg",
-    title: "Emerald Four-Poster Bedroom",
-    caption: "Twisted carved bedposts, brass wall lanterns, and quiet garden-facing windows.",
-    category: "Suites",
+    title: "Four-poster bed",
+    caption: "Twisted carved bedposts, brass wall lanterns and deep window recesses.",
+    category: "Bedrooms",
   },
   {
-    src: "/images/rooms/room-06.jpg",
-    title: "Courtyard Cedar Entry",
-    caption: "Hand-carved Moroccan doors opening from the poolside arcade directly into the suite.",
-    category: "Suites",
+    src: "/images/rooms/room-02.jpg",
+    title: "Canopy bed",
+    caption: "Carved wooden headboard, white cotton drapes and patterned floor tiles.",
+    category: "Bedrooms",
+  },
+  {
+    src: "/images/rooms/room-03.jpg",
+    title: "Twin beds",
+    caption: "Two single beds in a room with ochre tadelakt walls.",
+    category: "Bedrooms",
+  },
+  {
+    src: "/images/rooms/room-04.jpg",
+    title: "Window seat",
+    caption: "Cedar lattice wardrobes and a cushioned window seat.",
+    category: "Bedrooms",
   },
   {
     src: "/images/rooms/room-07.jpg",
-    title: "Terracotta Tadelakt Ensuite",
-    caption: "Double brass basins, arched Moroccan brass mirror, and rose-zellige rain shower.",
+    title: "Twin basins",
+    caption: "Brass basins, an arched brass mirror and a pink tadelakt shower.",
     category: "Bathrooms",
   },
   {
     src: "/images/rooms/room-08.jpg",
-    title: "Charcoal Soaking Bath",
-    caption: "Sunken black tadelakt soaking tub paired with herringbone zellige tiles and brass taps.",
+    title: "Bathtub",
+    caption: "Black tadelakt bath, zellige floor tiles and brass taps.",
     category: "Bathrooms",
   },
   {
     src: "/images/rooms/room-09.jpg",
-    title: "Suite Dana — Master Canopy",
-    caption: "Carved cedar four-poster king bed, warm amber tadelakt plaster, and private garden arcade view.",
-    category: "Suites",
+    title: "Ochre bathroom",
+    caption: "Twin basins and a carved mirror in warm ochre tadelakt.",
+    category: "Bathrooms",
   },
   {
-    src: "/images/rooms/room-10.jpg",
-    title: "Ivory Linen Bedroom",
-    caption: "Serene ground-floor bedroom with natural cotton linens, woven brass sconces, and garden patio doors.",
-    category: "Bedrooms",
-  },
-  {
-    src: "/images/rooms/room-11.jpg",
-    title: "Crimson Earth Room",
-    caption: "Deep ochre and red tadelakt finish, handcrafted Berber headboard, and tranquil reading corner.",
-    category: "Bedrooms",
-  },
-  {
-    src: "/images/rooms/room-12.jpg",
-    title: "Olive Tadelakt Casita",
-    caption: "Airy casita suite with sage green lime plaster, artisan-woven wool cushions, and courtyard views.",
-    category: "Suites",
+    src: "/images/rooms/room-06.jpg",
+    title: "Lounge",
+    caption: "Velvet sofas in a long, open living and dining space.",
+    category: "Living spaces",
   },
 ];
 
-const CATEGORIES: RoomCategory[] = ["All", "Suites", "Bedrooms", "Bathrooms"];
+const CATEGORIES: RoomCategory[] = ["All", "Bedrooms", "Bathrooms", "Living spaces"];
 
 const ROOM_TYPES = [
-  { name: "Deluxe Rooms", guests: "2 guests (+1 child)", note: "4 rooms" },
-  { name: "Deluxe Suites", guests: "2 guests", note: "2 suites with pool view" },
-  { name: "Casitas", guests: "Up to 4 guests", note: "2 casitas" },
-  { name: "Superiore Room", guests: "2 guests (+1 child)", note: "1 room" },
+  { name: "Deluxe Rooms", guests: "2 guests (+1 child)", note: "10 rooms" },
+  { name: "Superior Rooms", guests: "2 guests (+1 child)", note: "3 rooms" },
+  { name: "Casita", guests: "Up to 4 guests (+1 child)", note: "1 casita" },
 ];
 
 export function RoomsGallery() {
@@ -134,16 +115,16 @@ export function RoomsGallery() {
           <span className="text-primary font-sans text-xs tracking-[0.2em] uppercase">
             Where You'll Sleep
           </span>
-          <h2 className="font-serif text-4xl md:text-5xl mt-4 mb-6">Rooms & Suites</h2>
+          <h2 className="font-serif text-4xl md:text-5xl mt-4 mb-6">Rooms & Casita</h2>
           <p className="text-muted-foreground font-light">
-            Bedrooms and suites set around the courtyard and gardens, decorated with Moroccan craftsmanship:
-            carved cedar wood, canopy beds, and hand-polished tadelakt baths. Groups share double or triple rooms,
-            allocated by availability and group size.
+            Ten deluxe rooms, three superior rooms and a casita, set around the courtyard and gardens and
+            decorated with Moroccan craftsmanship: carved cedar wood, canopy beds and hand-polished tadelakt baths.
+            Groups share double or triple rooms, allocated by availability and group size.
           </p>
         </div>
 
         {/* Room Categories Summary */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-6 mb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 md:gap-6 mb-12 max-w-5xl mx-auto">
           {ROOM_TYPES.map((r) => (
             <div key={r.name} className="border border-border/80 bg-background p-4 md:p-6">
               <BedDouble className="w-5 h-5 text-primary mb-3" />

@@ -610,7 +610,7 @@ export default function Home() {
                   </div>
                   <div className="pb-3 border-b border-border/60">
                     <span className="font-medium text-foreground block mb-0.5">Minimum stay</span>
-                    <p className="text-muted-foreground">Five nights.</p>
+                    <p className="text-muted-foreground">Three nights.</p>
                   </div>
                   <div className="pb-3 border-b border-border/60">
                     <span className="font-medium text-foreground block mb-0.5">Rooms</span>

@@ -75,7 +75,7 @@ const CATEGORIES: RoomCategory[] = ["All", "Bedrooms", "Bathrooms", "Living spac
 const ROOM_TYPES = [
   { name: "Deluxe Rooms", guests: "2 guests (+1 child)", note: "10 rooms" },
   { name: "Superior Rooms", guests: "2 guests (+1 child)", note: "3 rooms" },
-  { name: "Casita", guests: "Up to 4 guests (+1 child)", note: "1 casita" },
+  { name: "Casita", guests: "Up to 4 guests (+1 child)", note: "Two-bedroom apartment with a living room and kitchen" },
 ];
 
 export function RoomsGallery() {
